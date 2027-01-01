@@ -9,3 +9,6 @@ Android WebView wrapper for https://moreshows.org/.
 4. Extract the artifact ZIP to get `app-debug.apk`.
 
 This is a debug APK. The app displays the official website inside Android WebView and does not bypass site authentication or subscriptions.
+
+
+Build workflow verified with the restored Android project structure.
