@@ -1,35 +1,11 @@
-# Moreshows TV — Android project
+# Moreshows TV Android
 
-Гибридное Android-приложение с нативным стартовым экраном, нижней навигацией, фирменной иконкой и встроенным защищённым веб-экраном для входа/просмотра сайта.
+A simple Android WebView app for https://moreshows.org/.
 
-## Что уже включено
-- Kotlin Android-проект (Android Studio / Gradle).
-- Нативный домашний экран с карточками TLC, ID XTRA и HGTV.
-- Экран-заставка при запуске, брендовая графика и векторная иконка приложения.
-- Встроенный WebView с JavaScript, DOM storage и cookies для авторизации и медиасессии.
-- Переход на сайт Moreshows TV для каталога, телепрограммы, профиля и видеоплеера.
+## Build without Android Studio
+1. Upload the contents of this folder to the root of your GitHub repository (keep the `app/` and `.github/` folders).
+2. Open **Actions** → **Build Moreshows TV APK** → **Run workflow**.
+3. When the run succeeds, download **MoreshowsTV-debug-apk** under Artifacts.
+4. Extract the artifact ZIP to get `app-debug.apk`.
 
-## Важное ограничение
-Публичная главная страница сайта сообщает, что каталог, телепрограмма и профиль доступны после входа, а часть контента требует подписки. Открытого документированного API каталога/плеера в исходных материалах не предоставлено. Поэтому проект не подменяет закрытую серверную часть выдуманным API: пользовательские аккаунты, каталог, права доступа и воспроизведение открываются через официальный сайт внутри приложения. Для полностью нативного каталога и видеоплеера владелец сайта должен предоставить API/SDK, схему авторизации и разрешённые потоки воспроизведения.
-
-## Сборка APK
-1. Установите Android Studio (актуальную стабильную версию) и JDK 17.
-2. Откройте папку `MoreshowsTV` в Android Studio.
-3. Дождитесь синхронизации Gradle.
-4. Выберите **Build → Build Bundle(s) / APK(s) → Build APK(s)**.
-5. APK появится в `app/build/outputs/apk/debug/app-debug.apk`.
-
-Для релизной сборки используйте **Build → Generate Signed Bundle / APK** и подпишите приложение собственным ключом.
-
-## Идентификатор приложения
-`org.moreshows.tv`
-
-## Проверки перед публикацией
-- Получить письменное разрешение на использование бренда, логотипа и контента Moreshows TV.
-- Проверить требования сайта к встроенным браузерам и воспроизведению видео.
-- Протестировать вход, выход, подписку, ориентацию экрана, полноэкранное видео, звук и возврат назад.
-- Проверить политики Google Play по правам на контент и доступу к аккаунту.
-
-
-## Сборка без Android Studio
-В проект добавлен GitHub Actions workflow: `.github/workflows/build-apk.yml`. Загрузите файлы проекта в GitHub-репозиторий, затем откройте Actions → **Build Moreshows TV APK** → **Run workflow**. После успешной сборки скачайте артефакт `MoreshowsTV-debug-apk`; внутри ZIP находится `app-debug.apk`. Подробная инструкция — `BUILD_WITHOUT_ANDROID_STUDIO.md`.
+The APK is a debug build. The app displays the official website inside Android WebView; it does not provide an independent content API or bypass site authentication/subscriptions.
